@@ -1,0 +1,235 @@
+/* Базовая компоновка для смартфона задана в style.css. */
+@media (min-width: 30rem) {
+  .container {
+    width: min(75rem, calc(100% - 3rem));
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+/* Когда карточкам хватает ширины, показываем две в ряд. */
+@media (min-width: 42rem) {
+  .product-grid,
+  .benefit-grid,
+  .contact-grid,
+  .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .faq-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .site-footer__top,
+  .site-footer__bottom,
+  .contact-banner {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .site-footer__bottom,
+  .contact-banner {
+    align-items: center;
+  }
+}
+
+@media (min-width: 48rem) {
+  .section {
+    padding-block: 4rem;
+  }
+
+  .hero {
+    padding-block: 3rem 3.5rem;
+  }
+
+  .hero__grid,
+  .product-detail {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .hero__visual {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .product-detail__visual img {
+    padding: 1.5rem;
+  }
+
+  .form-panel {
+    padding: 1.75rem;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  /* Возвращаем браузерную табличную раскладку тех же данных. */
+  .product-specs { display: table; }
+  .product-specs caption { display: table-caption; }
+  .product-specs thead {
+    display: table-header-group;
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+  .product-specs tbody { display: table-row-group; }
+  .product-specs tbody tr { display: table-row; border: 0; }
+  .product-specs tbody th,
+  .product-specs tbody td {
+    display: table-cell;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  .container {
+    width: min(75rem, calc(100% - 4rem));
+  }
+
+  .notice__inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .notice__inner > span:last-child {
+    display: inline;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .site-header__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: 4.5rem;
+    gap: 1.5rem;
+  }
+
+  .site-nav {
+    grid-column: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.5rem;
+  }
+
+  .site-nav__order {
+    padding-top: 0;
+    margin-inline-start: 0.5rem;
+  }
+
+  .hero__grid {
+    gap: 3rem;
+  }
+
+  .hero__visual {
+    padding: 1.5rem;
+  }
+
+  .hero__visual picture {
+    width: min(100%, 23rem);
+  }
+
+  .product-grid,
+  .benefit-grid,
+  .contact-grid,
+  .process {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .catalog-layout .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog-sidebar nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .catalog-sidebar nav a {
+    min-height: 2.25rem;
+  }
+
+  .detail-layout,
+  .order-layout {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .contact-banner {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .catalog-sidebar {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .catalog-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .catalog-layout .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero,
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .page {
+    padding-bottom: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible,
+  .site-footer a:focus-visible {
+    outline-color: Highlight;
+  }
+}
